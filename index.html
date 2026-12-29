@@ -1,299 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ta">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>தொல்காப்பியம் - பிறப்பியல் காட்சி</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #c0392b; /* Red used for highlighting organs */
-            --bg-color: #f4f6f7;
-            --text-color: #2c3e50;
-            --card-bg: #ffffff;
-        }
-
-        body {
-            font-family: 'Noto Sans Tamil', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        header {
-            background: #2c3e50;
-            color: white;
-            width: 100%;
-            padding: 1rem;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        h1 { margin: 0; font-size: 1.5rem; }
-        p.subtitle { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.8; }
-
-        .main-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 20px;
-            max-width: 1200px;
-            width: 100%;
-        }
-
-        /* --- Left Side: Anatomy Visual --- */
-        .visual-panel {
-            flex: 1;
-            min-width: 300px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        svg {
-            max-height: 400px;
-            width: 100%;
-        }
-
-        /* Default SVG Styles */
-        .organ { fill: #e0e0e0; stroke: #95a5a6; stroke-width: 1.5; transition: fill 0.3s ease; }
-        .organ-text { font-size: 12px; fill: #7f8c8d; opacity: 0; transition: opacity 0.3s; pointer-events: none;}
-        
-        /* Active State */
-        .organ.active { fill: var(--primary); stroke: #922b21; filter: drop-shadow(0 0 5px rgba(192, 57, 43, 0.5)); }
-        .organ.active + .organ-text, .organ:hover + .organ-text { opacity: 1; fill: var(--primary); font-weight: bold; }
-
-        /* --- Right Side: Controls & Info --- */
-        .control-panel {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .letter-grid {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .grid-section h3 { margin-top: 0; font-size: 1rem; color: #7f8c8d; border-bottom: 2px solid #ecf0f1; padding-bottom: 5px;}
-
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-
-        button {
-            padding: 8px 0;
-            font-size: 1.1rem;
-            border: 1px solid #bdc3c7;
-            background: white;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: 'Noto Sans Tamil', sans-serif;
-        }
-
-        button:hover { background-color: #ecf0f1; transform: translateY(-2px); }
-        button.selected { background-color: #2c3e50; color: white; border-color: #2c3e50; }
-
-        .info-card {
-            background: white;
-            border-left: 5px solid var(--primary);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            min-height: 150px;
-        }
-
-        .info-card h2 { margin-top: 0; color: var(--primary); }
-        .sutra-ref { font-size: 0.8rem; color: #7f8c8d; margin-bottom: 10px; display: block; }
-        .action-box { background: #fff3cd; padding: 10px; border-radius: 5px; margin-top: 10px; font-weight: bold; color: #856404; }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .main-container { flex-direction: column; }
-        }
-    </style>
-</head>
-<body>
-
-<header>
-    <h1>தொல்காப்பியம் - பிறப்பியல்</h1>
-    <p class="subtitle">எழுத்துக்கள் உடலில் எங்குப் பிறக்கின்றன என்பதை அறிக</p>
-</header>
-
-<div class="main-container">
-
-    <div class="visual-panel">
-        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-            <path d="M100,380 L100,300 C80,300 60,250 80,150 C90,80 140,20 200,20 C260,20 280,80 280,150 L280,250" fill="none" stroke="#bdc3c7" stroke-width="2"/>
-            
-            <path id="throat" class="organ" d="M130,380 L130,280 C130,280 170,280 170,280 L170,380 Z" />
-            <text x="180" y="350" class="organ-text">மிடறு (Throat)</text>
-
-            <path id="nose" class="organ" d="M230,120 C260,130 270,160 250,170 C240,175 220,160 210,160" fill="none"/>
-            <text x="250" y="110" class="organ-text">மூக்கு (Nose)</text>
-
-            <path id="hard_palate" class="organ" d="M190,165 C200,160 220,165 230,175" fill="none"/>
-            <text x="180" y="150" class="organ-text">அண்ணம் (Hard Palate)</text>
-            
-            <path id="soft_palate" class="organ" d="M160,180 C170,170 180,165 190,165" fill="none"/>
-            <text x="120" y="180" class="organ-text">மெல் அண்ணம் (Soft Palate)</text>
-
-            <rect id="upper_teeth" class="organ" x="230" y="175" width="10" height="15" rx="2" />
-            <text x="250" y="185" class="organ-text">பல் (Teeth)</text>
-
-            <path id="lips" class="organ" d="M240,180 Q260,190 240,200 Q250,210 240,220" fill="none" stroke-width="4"/>
-            <text x="260" y="200" class="organ-text">இதழ் (Lips)</text>
-
-            <path id="root_tongue" class="organ" d="M160,250 C160,220 170,200 180,200" fill="none" stroke-width="4"/>
-            <text x="130" y="240" class="organ-text">நா முதல் (Tongue Root)</text>
-            
-            <path id="middle_tongue" class="organ" d="M180,200 C190,200 200,200 210,210" fill="none" stroke-width="4"/>
-            <text x="180" y="220" class="organ-text">நா இடை (Tongue Mid)</text>
-
-            <path id="tip_tongue" class="organ" d="M210,210 C220,215 230,210 235,195" fill="none" stroke-width="4"/>
-            <text x="230" y="230" class="organ-text">நா நுனி (Tongue Tip)</text>
-
-        </svg>
-    </div>
-
-    <div class="control-panel">
-        
-        <div id="infoBox" class="info-card">
-            <h2>ஒன்றைத் தேர்வு செய்க</h2>
-            <p>கீழே உள்ள எழுத்துக்களைத் தொட்டு, அவை எங்குப் பிறக்கின்றன என்பதை அறியலாம்.</p>
-        </div>
-
-        <div class="letter-grid">
-            <div class="grid-section">
-                <h3>உயிர் எழுத்துக்கள் (Vowels)</h3>
-                <div class="buttons" id="uyirButtons">
-                    </div>
-            </div>
-            <div class="grid-section">
-                <h3>மெய் எழுத்துக்கள் (Consonants)</h3>
-                <div class="buttons" id="meiButtons">
-                     </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script type="module">
-    // Import rules from the external file
-    import { pirappiyalRules, getBirthDetails } from './rules/pirappiyal.js';
-
-    const uyirChars = ["அ", "ஆ", "இ", "ஈ", "உ", "ஊ", "எ", "ஏ", "ஐ", "ஒ", "ஓ", "ஔ"];
-    const meiChars = ["க்", "ங்", "ச்", "ஞ்", "ட்", "ண்", "த்", "ந்", "ப்", "ம்", "ய்", "ர்", "ல்", "வ்", "ழ்", "ள்", "ற்", "ன்"];
-
-    const infoBox = document.getElementById('infoBox');
-    const uyirContainer = document.getElementById('uyirButtons');
-    const meiContainer = document.getElementById('meiButtons');
-    const allOrgans = document.querySelectorAll('.organ');
-
-    // 1. Initialize Buttons
-    function createButtons(chars, container) {
-        chars.forEach(char => {
-            const btn = document.createElement('button');
-            btn.textContent = char;
-            btn.onclick = () => handleSelection(char, btn);
-            container.appendChild(btn);
-        });
-    }
-
-    createButtons(uyirChars, uyirContainer);
-    createButtons(meiChars, meiContainer);
-
-    // 2. Handle Logic
-    function handleSelection(char, btnElement) {
-        // UI Reset
-        document.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
-        btnElement.classList.add('selected');
-        
-        // Reset Anatomy
-        allOrgans.forEach(org => org.classList.remove('active'));
-
-        // Get Data
-        const rule = getBirthDetails(char);
-
-        if (rule) {
-            updateInfoPanel(char, rule);
-            highlightOrgans(rule.organs);
-        } else {
-            infoBox.innerHTML = `<h2>${char}</h2><p>இதற்கான விதிமுறைகள் ஏற்றப்படவில்லை.</p>`;
-        }
-    }
-
-    // 3. Highlight Anatomy
-    function highlightOrgans(organsList) {
-        if(!organsList) return;
-
-        // Map JS organ names to SVG IDs
-        // Note: JS uses logical names, SVG uses IDs. 
-        // We need a simple mapping or ensure IDs match logic.
-        // Based on the SVG I drew above, here is how we map complex JSON names to Simple SVG IDs:
-        
-        const map = {
-            'throat': ['throat'],
-            'chest': ['throat'], // Simplified
-            'nose': ['nose'],
-            'lips': ['lips'],
-            'upper_lip': ['lips'],
-            'lower_lip': ['lips'],
-            'teeth': ['upper_teeth'],
-            'upper_teeth': ['upper_teeth'],
-            'upper_teeth_base': ['upper_teeth'],
-            'mouth': ['lips', 'upper_teeth'], // General open mouth
-            'hard_palate': ['hard_palate'],
-            'soft_palate': ['soft_palate'],
-            'middle_palate': ['hard_palate'],
-            'root_tongue': ['root_tongue'],
-            'middle_tongue': ['middle_tongue'],
-            'tip_tongue': ['tip_tongue'],
-            'tongue_sides': ['middle_tongue', 'tip_tongue'],
-            'alveolar_ridge': ['hard_palate'], // Roughly near hard palate
-            'head': ['hard_palate'] // Resonating head chamber
-        };
-
-        organsList.forEach(organName => {
-            const targetIds = map[organName] || [organName]; // Fallback to direct ID
-            targetIds.forEach(id => {
-                const el = document.getElementById(id);
-                if(el) el.classList.add('active');
-            });
-        });
-    }
-
-    // 4. Update Text Info
-    function updateInfoPanel(char, rule) {
-        infoBox.innerHTML = `
-            <h2>${char}</h2>
-            <span class="sutra-ref">நூற்பா எண்: ${rule.sutra_number}</span>
-            <p>${rule.explanation}</p>
-            <div class="action-box">
-                செயல்: ${rule.action}
-            </div>
-        `;
-    }
-
-</script>
-
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="தொல்காப்பியத்தை வாசிக்கவும், இலக்கணம் கற்கவும், ஆய்வு செய்யவும் உருவாக்கப்பட்ட திறந்த மின்னறிவு வெளி.">
+<meta name="theme-color" content="#183a35">
+<title>தொல்காப்பிய உலகம் | Tolkāppiyam Knowledge Commons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ed;--paper:#fffefa;--ink:#182725;--muted:#60706b;--line:#dce4dd;--green:#1b5146;--green2:#2e7462;--gold:#c28e3e;--serif:'Noto Serif Tamil',serif;--sans:'Noto Sans Tamil','DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7}a{color:inherit;text-decoration:none}button{font:inherit}.gov{padding:7px 5vw;background:#173630;color:#e8e1ce;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast{position:sticky;top:0;z-index:20;background:#fffefaee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{max-width:1280px;margin:auto;padding:12px 28px;display:flex;align-items:center;gap:20px}.mark{width:46px;height:46px;border-radius:15px;background:var(--green);color:white;display:grid;place-items:center;font:700 22px var(--serif)}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand b{font:700 20px var(--serif);display:block}.brand small{display:block;font:11px 'DM Sans',sans-serif;letter-spacing:.13em;color:var(--muted)}.links{display:flex;gap:17px;margin-left:auto;font-size:13px;color:#40534e}.navbtn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 11px;color:var(--green);cursor:pointer}.hero{max-width:1280px;margin:auto;padding:70px 28px 58px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.15em}.hero h1{font:600 clamp(38px,6vw,70px)/1.25 var(--serif);margin:14px 0 16px}.hero h1 span{display:block;color:var(--green2);font-size:.54em}.lead{font-size:17px;color:#52635e;max-width:690px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.btn{display:inline-flex;border-radius:10px;padding:12px 19px;font-weight:700;font-size:14px}.primary{background:var(--green);color:white}.secondary{border:1px solid #b8c9be;background:white;color:var(--green)}.hero-art{min-height:330px;border-radius:28px;background:linear-gradient(145deg,#e7eadc,#f5ecd9);position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #e0e0d2}.hero-art:before,.hero-art:after{content:'';position:absolute;border:1px solid #b8aa7a66;border-radius:50%;width:330px;height:330px}.hero-art:after{width:245px;height:245px}.leaf{position:absolute;color:#62807133;font:160px var(--serif)}.quote{z-index:1;text-align:center;padding:25px}.quote .ta{font:500 29px/1.7 var(--serif);color:#244d43}.quote small{color:#88734c;letter-spacing:.12em}.stats{max-width:1130px;margin:-18px auto 55px;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.feature,.source{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 19px}.stat strong{display:block;font:600 27px 'DM Sans',sans-serif;color:var(--green)}.stat span,.feature p,.source p{font-size:12px;color:var(--muted)}section{max-width:1280px;margin:auto;padding:40px 28px}.sectionhead{display:flex;justify-content:space-between;gap:20px;margin-bottom:22px}.sectionhead h2{font:600 30px var(--serif);margin:6px 0}.grid,.books{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:22px;min-height:180px;transition:.2s}.feature:hover{transform:translateY(-3px);border-color:#b9cdbf}.icon{width:43px;height:43px;border-radius:12px;background:#e8f0e9;color:var(--green);display:grid;place-items:center;font-size:21px;margin-bottom:14px}.feature h3{font:600 18px var(--serif);margin:0 0 7px}.more{color:var(--green2);font-weight:700;font-size:12px}.book{border-radius:18px;padding:23px 24px;color:white;min-height:188px;position:relative}.book:nth-child(1){background:#214f45}.book:nth-child(2){background:#775a35}.book:nth-child(3){background:#5c4948}.book h3{font:600 23px var(--serif);margin:12px 0 6px}.book p{font-size:13px;opacity:.82}.book em{font-size:12px;opacity:.75}.book b{font:600 34px 'DM Sans';float:right;opacity:.2}.audiences{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.aud{padding:18px;background:#eef2ea;border-radius:14px;border:1px solid #dde6dc}.aud b{display:block;color:var(--green)}.aud span{font-size:12px;color:#63736b}.language{background:#173630;color:white;border-radius:22px;padding:32px}.language h2{font:600 28px var(--serif)}.language p{color:#d6e1d9;font-size:14px;max-width:800px}.langgrid{display:flex;gap:9px;flex-wrap:wrap;margin:19px 0}.langgrid button{background:#244a40;color:white;border:1px solid #547468;border-radius:999px;padding:8px 13px;cursor:pointer}.langgrid button.active{background:#e7c88f;color:#183a35}.language .note{font-size:12px;color:#c8d5ce}.sources{display:grid;grid-template-columns:1fr 1fr;gap:15px}.source h3{font-size:15px;margin:0 0 6px}.source p{margin:0}.source a{color:var(--green2);font-size:12px;font-weight:700}.disclaimer{padding:16px;border-left:3px solid var(--gold);background:#f5ecd9;font-size:12px;color:#68583c;border-radius:0 10px 10px 0;margin-top:17px}footer{margin-top:40px;background:#142f2a;color:#dce7df;padding:35px 6vw}.footin{max-width:1224px;margin:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footin small{color:#a9bbb1}#mobileMenu{display:none}
+@media(max-width:850px){.nav{padding:10px 18px}.links{display:none}.navbtn{margin-left:auto}#mobileMenu{background:white;padding:0 20px 15px;gap:12px;flex-wrap:wrap}.hero{grid-template-columns:1fr;padding:48px 20px 40px;gap:25px}.hero-art{min-height:225px}.stats{grid-template-columns:repeat(2,1fr);padding:0 20px;margin-bottom:35px}section{padding:30px 20px}.grid{grid-template-columns:repeat(2,1fr)}.books{grid-template-columns:1fr}.audiences{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.brand{min-width:0}.brand b{font-size:16px}.hero h1{font-size:43px}.lead{font-size:15px}.grid{grid-template-columns:1fr}.stats{gap:8px}.sectionhead{display:block}.sources{grid-template-columns:1fr}.audiences{grid-template-columns:1fr 1fr}.quote .ta{font-size:23px}}
+</style></head><body>
+<div class="gov"><span>இந்திய அரசு · கல்வி அமைச்சகத்தின் செம்மொழித் தமிழ் ஆய்வு மரபை மதித்து உருவாக்கப்படும் திறந்த அறிவுத் தளம்</span><span>தமிழ் · பாரம்பரியம் · மொழியியல் · கணினி</span></div>
+<header class="mast"><div class="nav"><a class="brand" href="#top"><span class="mark">தொ</span><span><b>தொல்காப்பிய உலகம்</b><small>THE TOLKĀPPIYAM KNOWLEDGE COMMONS</small></span></a><nav class="links"><a href="#explore">ஆராய்க</a><a href="#learn">கற்க</a><a href="#languages">மொழிகள்</a><a href="#sources">ஆதாரங்கள்</a><a href="app/index.html">மின்னூல்</a></nav><button class="navbtn" id="menuBtn">☰</button></div><div id="mobileMenu"><a href="#explore">ஆராய்க</a><a href="#learn">கற்க</a><a href="#languages">மொழிகள்</a><a href="#sources">ஆதாரங்கள்</a><a href="app/index.html">மின்னூல்</a></div></header>
+<main id="top"><div class="hero"><div><div class="eyebrow">A LIVING CLASSICAL KNOWLEDGE SYSTEM</div><h1>தொல்காப்பியம்<span>ஒரு நூல் மட்டுமல்ல; மொழியைப் புரியும் அறிவமைப்பு.</span></h1><p class="lead">எழுத்து, சொல், பொருள், யாப்பு, மரபு — தொல்காப்பியத்தின் பல அடுக்குகளையும் ஒரே இடத்தில் வாசிக்கவும், ஆராயவும், கற்றுக்கொள்ளவும், உலக மொழிகளுடன் உரையாடவும் உதவும் திறந்த மின்னறிவு வெளி.</p><div class="actions"><a class="btn primary" href="app/index.html">மூலமும் உரையும் வாசிக்க ↗</a><a class="btn secondary" href="#learn">கற்றல் பயணத்தைத் தொடங்கு</a></div></div><div class="hero-art"><span class="leaf">ஃ</span><div class="quote"><small>தொல்காப்பியம் · பாயிரம்</small><div class="ta">எழுத்தும் சொல்லும்<br>பொருளும் நாடி…</div><small>LANGUAGE · MEANING · CULTURE</small></div></div></div>
+<div class="stats"><div class="stat"><strong>1,603</strong><span>நூற்பா பதிவுகள் · தரவுத் தொகுப்பில்</span></div><div class="stat"><strong>27</strong><span>மூன்று அதிகாரங்களின் இயல்கள்</span></div><div class="stat"><strong>2,797</strong><span>அகராதித் தலைச்சொற்கள்</span></div><div class="stat"><strong>3,805</strong><span>பொருள் விளக்கப் பதிவுகள்</span></div></div>
+<section id="explore"><div class="sectionhead"><div><div class="eyebrow">EXPLORE THE TEXT</div><h2>தொல்காப்பியத்தை ஆராய்வோம்</h2><p>மூலநூல் வாசிப்பிலிருந்து நுண்ணிய சொற்பொருள் ஆய்வு வரை.</p></div><a class="more" href="app/index.html">முழு வாசிப்பகத்திற்குச் செல் ↗</a></div><div class="books"><a class="book" href="app/index.html#/a/ezhuthu"><em>BOOK I · SOUND & LETTER</em><h3>எழுத்ததிகாரம்</h3><p>எழுத்து மரபு · மொழி மரபு · பிறப்பியல் · புணரியல்…</p><b>01</b></a><a class="book" href="app/index.html#/a/sol"><em>BOOK II · WORD & GRAMMAR</em><h3>சொல்லதிகாரம்</h3><p>பெயர், வினை, இடை, உரி, வேற்றுமை, கிளவி…</p><b>02</b></a><a class="book" href="app/index.html#/a/porul"><em>BOOK III · MEANING & CULTURE</em><h3>பொருளதிகாரம்</h3><p>அகம், புறம், திணை, மெய்ப்பாடு, செய்யுள், மரபு…</p><b>03</b></a></div></section>
+<section id="learn"><div class="sectionhead"><div><div class="eyebrow">LEARN · EXPERIMENT · DISCOVER</div><h2>கற்றல், பயிற்சி, ஆய்வுக்கான கருவிகள்</h2><p>பள்ளி மாணவர் முதல் ஆய்வாளர் வரை பல நிலைகளில் பயன்படும் வளங்கள்.</p></div></div><div class="grid">
+<a class="feature" href="portal.html#p/path"><div class="icon">🧭</div><h3>வழிகாட்டப்பட்ட கற்றல்</h3><p>அடிப்படையிலிருந்து படிப்படியாகக் கருத்துகளைப் புரிந்துகொள்ளும் கற்றல் பாதை.</p><span class="more">கற்றலைத் தொடங்கு ↗</span></a>
+<a class="feature" href="portal.html#p/test"><div class="icon">✓</div><h3>சுயமதிப்பீடு</h3><p>கருத்துணர்வைச் சரிபார்க்கும் வினாக்கள், உடனடி மதிப்பீடு மற்றும் விளக்கங்கள்.</p><span class="more">வினாக்களை முயற்சி செய் ↗</span></a>
+<a class="feature" href="portal.html#p/games"><div class="icon">◇</div><h3>இலக்கண விளையாட்டுகள்</h3><p>புணர்ச்சி, உருபு, திணை, சொல் வகை, எழுத்துச் சங்கிலி போன்ற பயிற்சிகள்.</p><span class="more">விளையாட்டுகளைப் பார் ↗</span></a>
+<a class="feature" href="portal.html#p/oli"><div class="icon">◉</div><h3>ஒலிப்பியல் காட்சிக்கூடம்</h3><p>எழுத்தைத் தேர்ந்தெடுத்து அதன் ஒலிப்பிடம், உச்சரிப்பு முறை, தொடர்புடைய நூற்பாவைக் காண்க.</p><span class="more">ஒலிப்பைக் காண்க ↗</span></a>
+<a class="feature" href="app/index.html#/d"><div class="icon">⌕</div><h3>சொல்லகராதி மற்றும் சொல் தேடல்</h3><p>நூற்பாக்களில் உள்ள சொல்லின் பொருளையும் தொடர்புடைய இலக்கணச் சான்றுகளையும் தேடுக.</p><span class="more">அகராதியைத் திற ↗</span></a>
+<a class="feature" href="portal.html#p/yappu"><div class="icon">♫</div><h3>யாப்பு மற்றும் செய்யுள்</h3><p>செய்யுளமைப்பு, ஓசை, அலகீடு ஆகியவற்றை அறியும் கற்றல் கருவி.</p><span class="more">கருவியைப் பயன்படுத்து ↗</span></a>
+<a class="feature" href="app/index.html#/q/புணர்ச்சி"><div class="icon">⨝</div><h3>இலக்கண விதி தேடல்</h3><p>சொல் மற்றும் நூற்பா அடிப்படையில் விதிகளைத் தேடி, மூலச் சான்றுடன் அணுகுக.</p><span class="more">தேடலைத் தொடங்கு ↗</span></a>
+<a class="feature" href="https://github.com/neyakkoot/tholkappiyam-ai-tool"><div class="icon">⌘</div><h3>கணினித் தமிழ் மற்றும் AI ஆய்வு</h3><p>தொல்காப்பிய விதிகளைச் செயல்முறைப்படுத்தும் நிரலாக்க முயற்சிகள், திறந்த மூலக் கருவிகள்.</p><span class="more">GitHub திட்டத்தைப் பார் ↗</span></a>
+<a class="feature" href="https://github.com/neyakkoot/tolkapy"><div class="icon">{ }</div><h3>தொல்காப்பிய விதி நிரலாக்கம்</h3><p>சொல் சரிபார்ப்பு, புணர்ச்சி, மெய்ம்மயக்கம் போன்ற விதிகளை கணினியில் சோதிக்கும் Tolkapy முயற்சி.</p><span class="more">நிரல் ஆவணங்களைப் பார் ↗</span></a></div></section>
+<section><div class="sectionhead"><div><div class="eyebrow">DESIGNED FOR EVERY LEARNER</div><h2>யாருக்காக இந்தத் தளம்?</h2></div></div><div class="audiences"><div class="aud"><b>பள்ளி மாணவர்கள்</b><span>எளிய விளக்கம், எடுத்துக்காட்டு, படங்கள், சிறு வினாக்கள்.</span></div><div class="aud"><b>கல்லூரி மாணவர்கள்</b><span>பாடப்பகுதி வாசிப்பு, அகராதி, சுயமதிப்பீடு.</span></div><div class="aud"><b>ஆய்வு மாணவர்கள்</b><span>பதிப்புவேறுபாடு, உரை ஒப்பீடு, தரவிறக்கம் மற்றும் சான்றுகள்.</span></div><div class="aud"><b>ஆசிரியர்கள் / புலவர்கள்</b><span>கற்பித்தல் வளங்கள், விதி வகைப்பாடு, ஆய்வுக் கருவிகள்.</span></div></div></section>
+<section id="languages"><div class="language"><div class="eyebrow">A CLASSICAL TEXT · MANY LANGUAGES</div><h2>தமிழிலிருந்து உலக மொழிகளுக்கு</h2><p>தொல்காப்பியத்தை இந்திய மற்றும் உலக மொழிகளில் அறிமுகப்படுத்தும் பல்மொழி அறிவுத் திட்டம். ஒவ்வொரு மொழிபெயர்ப்பும் மொழியியல் நிபுணர் சரிபார்ப்பு, மூல நூற்பா இணைப்பு, சொற்களஞ்சியம், மொழிபெயர்ப்பு வரலாறு ஆகியவற்றுடன் வெளியிடப்பட வேண்டும்.</p><div class="langgrid" id="langButtons"><button class="active" data-lang="ta">தமிழ்</button><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button><button data-lang="sa">संस्कृतम्</button><button data-lang="te">తెలుగు</button><button data-lang="kn">ಕನ್ನಡ</button><button data-lang="ml">മലയാളം</button><button data-lang="bn">বাংলা</button><button data-lang="fr">Français</button><button data-lang="de">Deutsch</button><button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="es">Español</button><button data-lang="ar">العربية</button></div><div class="note" id="langNote">தமிழ் மூல உரை முதன்மை. பிற மொழிகளுக்கான மொழிபெயர்ப்புகள் சரிபார்க்கப்பட்ட பின் தனித்தனியாகச் சேர்க்கப்படும்.</div></div></section>
+<section id="sources"><div class="sectionhead"><div><div class="eyebrow">OPEN DATA · EDITIONS · PROVENANCE</div><h2>ஆதாரங்கள் மற்றும் ஆய்வுத் தெளிவு</h2><p>மூலத் தரவு, உரை, மொழிபெயர்ப்பு, நிரலாக்கம் ஆகியவற்றின் தோற்றத்தைத் தனித்தனியாகக் காட்டுகிறோம்.</p></div></div><div class="sources"><div class="source"><h3>Project Madurai · மூலநூல் உரை</h3><p>டிஜிட்டல் உரைத் தொகுப்பின் அடிப்படை ஆதாரம்.</p><a href="https://www.projectmadurai.org/pm_etexts/utf8/pmuni0100.html">ஆதாரத்தைத் திற ↗</a></div><div class="source"><h3>Digital Tolkappiyam · வாசிப்பகத் தரவு</h3><p>1,603 நூற்பாக்கள், இயல் அமைப்பு, சொல்லகராதி, உரை மற்றும் ஆங்கிலத் தகவல் அடுக்குகள் கொண்ட திறந்த தரவுத் திட்டம்.</p><a href="https://github.com/neyakkoot/digital-tolkappiyam">GitHub திட்டம் ↗</a></div><div class="source"><h3>புலியூர்க் கேசிகன் தெளிவுரை · 1961</h3><p>திட்டக் குறிப்பின்படி OCR/காட்சி வாசிப்பு மூலம் உள்ளிடப்பட்ட உரை; முழுமையான அறிஞர் சரிபார்ப்பு தேவை.</p><a href="https://www.tamilvu.org/">தமிழ் இணையக் கல்விக்கழகம் ↗</a></div><div class="source"><h3>V. Murugan · Tolkāppiyam in English · 2001</h3><p>ஆங்கில மொழிபெயர்ப்பு மற்றும் ஒலிபெயர்ப்பு தரவுகள்; பதிப்புரிமை நிலை தெளிவுபடுத்தப்பட வேண்டும்.</p><a href="https://github.com/neyakkoot/digital-tolkappiyam">தரவுத் திட்டக் குறிப்பு ↗</a></div></div><div class="disclaimer"><b>ஆய்வுத் தெளிவு:</b> தளத்தில் காட்டப்படும் எல்லா உரைகளும் ஒரே பதிப்பைச் சேர்ந்தவை அல்ல. நூற்பா மூல உரை, 1961 தெளிவுரை, 2001 ஆங்கில மொழிபெயர்ப்பு, அகராதிப் பொருள் ஆகியவை தனித்தனி ஆதார அடுக்குகளாகக் குறிக்கப்பட வேண்டும். தானியக்க OCR/AI வழி பெறப்பட்ட வாசிப்புகள் மனித நிபுணர் சரிபார்ப்பு முடியும் வரை “சரிபார்க்கப்பட வேண்டியது” எனக் குறிக்கப்படும். மொழிபெயர்ப்புகள் வெளியிடப்படும் முன் உரிமம்/அனுமதியும் உறுதிப்படுத்தப்பட வேண்டும்.</div></section>
+</main><footer><div class="footin"><div><b>தொல்காப்பிய உலகம்</b><br><small>மொழி, இலக்கணம், பண்பாடு — திறந்த அறிவுப் பயணம்.</small></div><div><small>திறந்த மூலக் கட்டமைப்பு · மொபைல் நட்பு · பல்மொழி விரிவாக்கத்திற்குத் தயாரான வடிவம்</small><br><small>© 2026 · ஆதாரங்கள் மற்றும் பங்களிப்பாளர்களுக்கு உரிய அங்கீகாரம் வழங்கப்பட வேண்டும்.</small></div></div></footer>
+<script>
+const notes={ta:'தமிழ் மூல உரை முதன்மை. பிற மொழிகளுக்கான மொழிபெயர்ப்புகள் சரிபார்க்கப்பட்ட பின் தனித்தனியாகச் சேர்க்கப்படும்.',en:'English translation layers should be added with scholarly review and clear source and rights information.',hi:'हिन्दी परिचय और अनुवाद विद्वानों की समीक्षा के बाद जोड़े जाएँगे।',sa:'संस्कृत परिचय एवं तुलनात्मक टिप्पणियाँ विशेषज्ञ समीक्षा के बाद जोड़ी जाएँगी।',te:'తెలుగు పరిచయం మరియు అనువాదం పండితుల పరిశీలనతో చేర్చబడతాయి.',kn:'ಕನ್ನಡ ಪರಿಚಯ ಮತ್ತು ಅನುವಾದ ವಿದ್ವಾಂಸರ ಪರಿಶೀಲನೆಯ ನಂತರ ಸೇರಿಸಲಾಗುತ್ತದೆ.',ml:'മലയാള പരിചയവും വിവർത്തനവും പണ്ഡിതപരിശോധനയ്ക്ക് ശേഷം ചേർക്കുന്നതാണ്.',bn:'বাংলা পরিচিতি ও অনুবাদ বিশেষজ্ঞ পর্যালোচনার পরে যুক্ত করা হবে।',fr:'Une présentation et une traduction françaises seront ajoutées après validation scientifique.',de:'Eine deutsche Einführung und Übersetzung werden nach fachlicher Prüfung ergänzt.',zh:'中文导读与译文将在学术审核后加入。',ja:'日本語の解説と翻訳は専門家による確認後に追加します。',es:'La introducción y traducción al español se incorporarán tras revisión académica.',ar:'ستُضاف المقدمة والترجمة العربية بعد مراجعة علمية متخصصة.'};
+document.getElementById('langButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;document.querySelectorAll('#langButtons button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('langNote').textContent=notes[b.dataset.lang]||notes.en;});
+document.getElementById('menuBtn').onclick=()=>{const m=document.getElementById('mobileMenu');m.style.display=m.style.display==='flex'?'none':'flex';};
+</script></body></html>
